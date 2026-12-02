@@ -8,8 +8,6 @@ import lombok.ToString;
 import java.io.PrintStream;
 import java.util.*;
 
-import static jdk.internal.org.jline.utils.Colors.s;
-
 /**
  * Représente une voiture qui peut être stationnée dans des garages.
  */
@@ -108,10 +106,10 @@ public class Voiture {
 	public void imprimeStationnements(PrintStream out) {
 		// TODO: Implémenter cette méthode
 		for (Garage g : garagesVisites()){
-			out.println(g + ':');
+			out.println(g.toString() + ":");
 			for (Stationnement s : myStationnements){
-				if (s.getGarageVisite() == g) {
-					out.println("\t" + s);
+				if (s.getGarageVisite().equals(g)) {
+					out.println("\t" + s.toString());
 				}
 			}
 		}
