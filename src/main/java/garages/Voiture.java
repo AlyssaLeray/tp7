@@ -8,6 +8,8 @@ import lombok.ToString;
 import java.io.PrintStream;
 import java.util.*;
 
+import static jdk.internal.org.jline.utils.Colors.s;
+
 /**
  * Représente une voiture qui peut être stationnée dans des garages.
  */
@@ -30,7 +32,9 @@ public class Voiture {
 	 */
 	public void entreAuGarage(Garage g) throws IllegalStateException {
 		// Et si la voiture est déjà dans un garage ?
-
+		if (estDansUnGarage()){
+			throw new IllegalStateException("la voiture est déjà dans un garage");
+		}
 		Stationnement s = new Stationnement(this, g);
 		myStationnements.add(s);
 	}
@@ -42,8 +46,13 @@ public class Voiture {
 	 * @throws IllegalStateException si la voiture n'est pas dans un garage
 	 */
 	public void sortDuGarage() throws IllegalStateException {
-		throw new UnsupportedOperationException("Pas encore implémenté");
 		// TODO: Implémenter cette méthode
+		if (!estDansUnGarage()){
+			throw new IllegalStateException("la voiture n'est pas dans un garage");
+		}
+		else {
+			myStationnements.get(myStationnements.size()-1).terminer();
+		}
 		// Trouver le dernier stationnement de la voiture
 		// Terminer ce stationnement
 	}
@@ -98,7 +107,14 @@ public class Voiture {
 
 	public void imprimeStationnements(PrintStream out) {
 		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		for (Garage g : garagesVisites()){
+			out.println(g+':');
+			for (Stationnement s : myStationnements){
+				if (s.getGarageVisite() == g) {
+					out.println("\t" + s);
+				}
+			}
+		}
 		// Utiliser les méthodes toString() de Garage et Stationnement
 
 	}
