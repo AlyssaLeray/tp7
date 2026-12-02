@@ -55,7 +55,11 @@ public class Voiture {
 	 */
 	public Set<Garage> garagesVisites() {
 		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		Set<Garage> garages = new LinkedHashSet<>();
+		for (Stationnement s : myStationnements){
+			garages.add(s.getGarageVisite());
+		}
+		return garages;
 	}
 
 	/**
@@ -65,7 +69,12 @@ public class Voiture {
 	 */
 	public boolean estDansUnGarage() {
 		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		if (!myStationnements.isEmpty() && myStationnements.get(myStationnements.size()-1).estEnCours()){
+			return true;
+		}
+		else {
+			return false;
+		}
 		// Vrai si il y a des stationnements et le dernier stationnement est en cours
 	}
 
