@@ -108,7 +108,7 @@ public class Voiture {
 	public void imprimeStationnements(PrintStream out) {
 		// TODO: Implémenter cette méthode
 		for (Garage g : garagesVisites()){
-			out.println(g+':');
+			out.println(g + ':');
 			for (Stationnement s : myStationnements){
 				if (s.getGarageVisite() == g) {
 					out.println("\t" + s);
